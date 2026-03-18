@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Físicos UNNE – Apuntes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #1a2744;
+      --navy-deep: #111b33;
+      --navy-mid:  #1e2f50;
+      --beige-mid: #d6cfc0;
+      --cream:     #f7f4ef;
+      --red:       #c0392b;
+      --text-dark: #1a2744;
+      --text-mid:  #3a4a6b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── BANNER ── */
+    .banner {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 10px 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: var(--navy);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.72);
+      font-size: 0.88rem;
+      font-weight: 400;
+      padding: 8px 18px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-links a.active { color: #fff; font-weight: 500; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      background-color: #0a0e1f;
+      background-image: url('estrellas.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-box {
+      position: relative;
+      z-index: 2;
+      border: 2px solid rgba(255,255,255,0.85);
+      padding: 1.4rem 5rem;
+      text-align: center;
+    }
+
+    .hero-box h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 3.2rem;
+      color: #fff;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ── INTRO ── */
+    .intro {
+      background: var(--navy-mid);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 2.2rem 5rem;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .intro .intro-label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1rem;
+    }
+
+    .intro p + p { margin-top: 0.8rem; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+    }
+
+    /* ── GRILLAS ── */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+
+    /* ── DESPLEGABLES ── */
+    details {
+      border-bottom: 1.5px solid var(--beige-mid);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.4rem 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { color: var(--text-mid); }
+    details[open] summary { color: var(--text-mid); }
+
+    .chevron {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--navy);
+      transition: transform 0.3s;
+    }
+
+    details[open] .chevron { transform: rotate(180deg); }
+
+    .details-body { padding: 0.2rem 0 1.4rem; }
+
+    /* Sub-título del cuatrimestre */
+    .cuatri {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      opacity: 0.6;
+      margin: 1rem 0 0.4rem;
+    }
+
+    .details-body ul { list-style: none; padding: 0; }
+
+    .details-body ul li {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      padding: 0.38rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(214,207,192,0.4);
+    }
+
+    .details-body ul li:last-child { border-bottom: none; }
+
+    .details-body ul li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--navy);
+      flex-shrink: 0;
+      opacity: 0.45;
+    }
+
+    .details-body ul li a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.2s;
+    }
+
+    .details-body ul li a:hover { color: var(--navy); }
+
+    /* ── SEPARADORES ── */
+    .sep {
+      border: none;
+      border-top: 1px solid var(--beige-mid);
+    }
+
+    /* ── DESPLEGABLE CENTRAL ── */
+    .center-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem 0;
+    }
+
+    .center-details {
+      width: 50%;
+      border-top: 1.5px solid var(--beige-mid);
+      border-bottom: 1.5px solid var(--beige-mid);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 1.6rem 2rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER -->
+  <div class="banner">DISCLAIMER: Página en proceso de creación</div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Logo Físicos UNNE">
+      <span class="logo-name">Físicos UNNE</span>
+    </a>
+    <div class="nav-links">
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="apuntes.html" class="active">Apuntes</a>
+      <a href="importante.html">Importante</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-box">
+      <h1>Apuntes</h1>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <span class="intro-label">Leer. Importante.</span>
+    <p>La idea es subir todo. Para todos el saber, para todos todo.</p>
+    <p>No difundan a las personas equivocadas. Menos a las autoridades, porque sino van a ser culpables de que esto muera.</p>
+  </div>
+
+  <!-- DESPLEGABLES -->
+  <main>
+
+    <!-- GRILLA 2×2 -->
+    <div class="grid-2col">
+
+      <!-- PRIMER AÑO -->
+      <details>
+        <summary>Primer Año
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/1RNd5UoWq-CrrxrLTm4aUpxyyLXZtNy1r?usp=sharing" target="_blank">Álgebra y Geometría Analítica</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1Z-Au16NvWmwkMTR8sc7wC0XQRnwKmMC8?usp=sharing" target="_blank">Cálculo Diferencial e Integral I</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1uKqaiiW6_72rAv3Cj-Ygmw6nSf7TL_57?usp=sharing" target="_blank">Laboratorio de Mecánica Clásica</a></li>
+            <li><a href="https://drive.google.com/drive/folders/12XSoNAWCLsdIS3Ev7-fe3QrCCmY5UE60?usp=sharing" target="_blank">Mecánica Clásica</a></li>
+          </ul>
+          <p class="cuatri">Segundo Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/1OEUW7cEOZNj0czNcPFZgZxui8YTVgXdy?usp=sharing" target="_blank">Cálculo Diferencial e Integral II</a></li>
+            <li><a href="https://drive.google.com/drive/folders/14dqsT1PxbhFx8QLy34Px6vavKnzStrXG?usp=sharing" target="_blank">Calor y Termodinámica</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1CtUvSpzrGuar8tJaIxKDKymCC1_bXVNc?usp=sharing" target="_blank">Laboratorio de Calor y Termodinámica</a></li>
+            <li><a href="https://drive.google.com/drive/folders/15eX_E_DfIDgb4-eDO1y9c2F9b_-7hXR6?usp=sharing" target="_blank">Programación</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- SEGUNDO AÑO -->
+      <details>
+        <summary>Segundo Año
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/1XVS3i_1mWKbseMuwE-Kh1V1UouUus_pE?usp=sharing" target="_blank">Estadística y Análisis de Datos</a></li>
+            <li><a href="https://drive.google.com/drive/folders/13os26gWHB78oCY8aZOwfUXwiCsKAvy9A?usp=sharing" target="_blank">Física Matemática I</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1dm0ZviirDumhHATDxKhVyNi1J8PGZeAZ?usp=sharing" target="_blank">Electricidad y Magnetismo</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1i7tztBdxhqXeSTtPjhtkCIKno7VrgJD-?usp=sharing" target="_blank">Laboratorio de Electricidad y Magnetismo</a></li>
+          </ul>
+          <p class="cuatri">Segundo Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/1G4YWTUVj9OH2TkpiDwEcXiBR4MUu9XDL?usp=sharing" target="_blank">Física Matemática II</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1JQlyJT2wDx0U-8VN9fDS1Go9tnX0k7pY?usp=sharing" target="_blank">Mecánica Analítica</a></li>
+            <li><a href="https://drive.google.com/drive/folders/142sMFUCHP4forS1LLsxL8vKGuRKmLAv_?usp=sharing" target="_blank">Óptica y Sonido</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1IHwPAO66y7Xjm4qq-9UKyz32k7I6SIlC?usp=sharing" target="_blank">Laboratorio de Óptica y Sonido</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- TERCER AÑO -->
+      <details>
+        <summary>Tercer Año
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><a href="https://drive.google.com/drive/u/2/folders/1zKuQKrUHey9-BBn3lwDM2Kccf6hlz4py" target="_blank">Inglés Técnico</a></li>
+          </ul>
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/19W4gjZ_EpOS0cgw3mNoND4TrQY1wy5ik?usp=share_link" target="_blank">Electromagnetismo</a></li>
+            <li><a href="https://drive.google.com/drive/folders/12ho3ZpqmpzOi_9V5lZUvxtNiQaDG_D4i?usp=share_link" target="_blank">Física Experimental</a></li>
+            <li><a href="https://drive.google.com/drive/folders/18JdEA32tivtMFVEhiL5lK83lRAmXtaJL?usp=share_link" target="_blank">Química General</a></li>
+          </ul>
+          <p class="cuatri">Segundo Cuatrimestre</p>
+          <ul>
+            <li><a href="https://drive.google.com/drive/folders/1JJaIfXiTXkTtWQp3PLowcJQ2bUMZiwBi?usp=share_link" target="_blank">Física Computacional</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1HgYF2E6SCmJw6eVJJ2QdIg-YOKyDvyMX?usp=share_link" target="_blank">Instrumentación y Mediciones electrónicas</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1XCJRZ24YlBBxsJzb6gdAQgBW7UlhwbOc?usp=share_link" target="_blank">Mecánica Cuántica I</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- CUARTO AÑO -->
+      <details>
+        <summary>Cuarto Año
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li>Física Experimental II</li>
+            <li>Mecánica Cuántica II</li>
+            <li>Termodinámica estadística</li>
+          </ul>
+          <p class="cuatri">Segundo Cuatrimestre</p>
+          <ul>
+            <li>Técnicas Nucleares</li>
+            <li>Física de Sólidos</li>
+          </ul>
+        </div>
+      </details>
+
+    </div><!-- /grid-2col -->
+
+    <!-- DESPLEGABLE CENTRAL: QUINTO AÑO -->
+    <hr class="sep" style="margin-top:0.5rem">
+    <div class="center-wrap">
+      <details class="center-details">
+        <summary>Quinto Año
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li>Seminario sobre temas de Física</li>
+          </ul>
+          <p class="cuatri">Anual</p>
+          <ul>
+            <li>The Motherfucking Thesis</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    <hr class="sep">
+
+    <!-- FILA INFERIOR: PROFESORADO + OPTATIVAS -->
+    <div class="bottom-row">
+
+      <!-- PROFESORADO -->
+      <details>
+        <summary>Profesorado
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Año</p>
+          <ul>
+            <li>Comp. Lingüístico-Comunicativas</li>
+            <li>Problemática Filosófica Contemporánea</li>
+          </ul>
+          <p class="cuatri">Segundo Año</p>
+          <ul>
+            <li>Pedagogía</li>
+            <li>Psicología</li>
+          </ul>
+          <p class="cuatri">Tercer Año</p>
+          <ul>
+            <li>Didáctica</li>
+          </ul>
+          <p class="cuatri">Cuarto Año</p>
+          <ul>
+            <li>Astronomía</li>
+            <li>Física General y Biológica</li>
+            <li>Epistemología</li>
+            <li>Taller</li>
+            <li>Didáctica de la Física y Práctica de la Residencia</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- OPTATIVAS -->
+      <details>
+        <summary>Optativas
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="details-body">
+          <p class="cuatri">Primer Cuatrimestre</p>
+          <ul>
+            <li>...</li>
+          </ul>
+          <p class="cuatri">Segundo Cuatrimestre</p>
+          <ul>
+            <li>Geología</li>
+          </ul>
+        </div>
+      </details>
+
+    </div><!-- /bottom-row -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    Medio de contacto: MAIL: <a href="mailto:fisicosunne@gmail.com">fisicosunne@gmail.com</a> &nbsp;|&nbsp; IG: @fisicos_unne
+  </footer>
+
+</body>
+</html>
